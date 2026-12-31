@@ -1,4 +1,11 @@
-# @groundcover/setup
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.png" />
+    <img src="./assets/logo.png" alt="groundcover" width="240" />
+  </picture>
+</p>
+
+<h1 align="center">@groundcover/setup</h1>
 
 Sets up a new [groundcover](https://www.groundcover.com) workspace from the terminal, for you or for your AI agent.
 groundcover's backend, which stores your data, then runs in your own cloud account.

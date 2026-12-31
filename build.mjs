@@ -3,16 +3,26 @@
 import { readFile, rm, writeFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 
+const { engines } = JSON.parse(await readFile('package.json', 'utf8'));
+const oldestNode = engines.node.replace('>=', '');
+
 await rm('dist', { recursive: true, force: true });
 const { metafile } = await build({
   entryPoints: ['src/cli.ts'],
   outfile: 'dist/cli.js',
   bundle: true,
   platform: 'node',
-  target: 'node20.18',
+  target: `node${oldestNode}`,
   format: 'esm',
-  // undici uses `require`, which a module doesn't have.
-  banner: { js: "import { createRequire } from 'node:module';\nconst require = createRequire(import.meta.url);" },
+  // undici uses `require`, which a module doesn't have. And `npx` only warns about an older Node, where undici crashes.
+  banner: {
+    js: `import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+if (process.versions.node.localeCompare('${oldestNode}', 'en', { numeric: true }) < 0) {
+  console.error('This needs Node ${oldestNode} or newer, and this is Node ' + process.versions.node + '. Update Node, then run the same command again.');
+  process.exit(1);
+}`,
+  },
   metafile: true,
 });
 

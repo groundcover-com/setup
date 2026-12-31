@@ -26,14 +26,12 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22.x'
+          # The oldest one that the package supports.
+          node-version: '22.19.0'
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
-      # The package has to work without its libraries, and on an older Node than the tests need.
+      # The package has to work without its libraries.
       - run: rm -r node_modules
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '20.18.1'
       - run: node dist/cli.js --help

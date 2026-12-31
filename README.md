@@ -18,7 +18,7 @@ groundcover's backend, which stores your data, then runs in your own cloud accou
 npx @groundcover/setup
 ```
 
-You need Node 20.18.1 or newer, and your cloud's own command, signed in to the account that groundcover should use. On AWS,
+You need Node 22.19 or newer, and your cloud's own command, signed in to the account that groundcover should use. On AWS,
 that is the [AWS CLI](https://aws.amazon.com/cli/), and the login has to be allowed to create CloudFormation stacks and IAM
 roles.
 
@@ -163,7 +163,7 @@ For a security problem, follow [SECURITY.md](SECURITY.md) instead.
 
 ## Development
 
-You need Node 22.18 or newer, and pnpm.
+You need Node 22.19 or newer, and pnpm.
 
 ```bash
 pnpm install

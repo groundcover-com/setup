@@ -1,10 +1,11 @@
-# @groundcover/setup
+<!-- GitHub shows the one that fits its theme. npm shows both, so the white one comes last, where it can't be seen. -->
+<p align="center"><img src="./assets/logo.png#gh-light-mode-only" alt="groundcover" width="240" /></p>
+<p align="center"><img src="./assets/logo-dark.png#gh-dark-mode-only" alt="" width="240" /></p>
+
+<h1 align="center">@groundcover/setup</h1>
 
 Sets up a new [groundcover](https://www.groundcover.com) workspace from the terminal, for you or for your AI agent.
 groundcover's backend, which stores your data, then runs in your own cloud account.
-
-**Not released yet.** The package isn't on npm. Until it is, follow
-[the guide for your cloud](https://docs.groundcover.com/architecture/byoc).
 
 | Cloud | This command |
 |---|---|

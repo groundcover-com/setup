@@ -1,7 +1,6 @@
 {
   "name": "@groundcover/setup",
   "version": "1.0.0",
-  "private": true,
   "description": "Set up a groundcover workspace from the terminal, by a person or their AI agent",
   "license": "Apache-2.0",
   "repository": {
@@ -18,6 +17,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
+    "prepack": "node build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts"
   },

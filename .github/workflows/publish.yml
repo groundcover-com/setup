@@ -1,6 +1,6 @@
 name: Publish to npm
 
-# Started by hand, from main. While package.json has `private`, npm refuses to publish.
+# Started by hand, from main.
 on:
   workflow_dispatch:
 
@@ -24,7 +24,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
+      # Builds it too, through `prepack`.
       - run: npm pack
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

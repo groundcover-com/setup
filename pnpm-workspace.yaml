@@ -1,0 +1,3 @@
+# Packages must not run scripts when they are installed. esbuild works without its script.
+allowBuilds:
+  esbuild: false

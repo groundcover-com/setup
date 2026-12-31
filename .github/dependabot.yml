@@ -1,0 +1,29 @@
+version: 2
+updates:
+  # Keeps the workflows' actions current. Each one is pinned to a commit, with its release as a comment.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # A hijacked release is likely to be found within a week.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "CI"
+  # The libraries are part of our package, so a fix in one reaches people only with a release of ours.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      libraries:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "Libraries"
